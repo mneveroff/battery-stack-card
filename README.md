@@ -3,7 +3,9 @@
 Compare battery charge, power, temperature and cell spread side by side.
 Select **Show cells** to see which cells are highest, lowest or balancing.
 
-[Download the card](https://github.com/mneveroff/battery-stack-card/releases/latest/download/battery-stack-card.js) · [Installation](#installation) · [Configure sensors](#configure-sensors) · [Sponsor](https://github.com/sponsors/mneveroff)
+[![Open Battery Stack Card in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin)
+
+[Installation](#installation) · [Configure sensors](#configure-sensors) · [Sponsor](https://github.com/sponsors/mneveroff)
 
 ![Four packs in Home Assistant with sample readings](docs/overview.png)
 
@@ -11,12 +13,27 @@ Select **Show cells** to see which cells are highest, lowest or balancing.
 
 This is a dashboard card for existing Home Assistant sensors.
 It needs no other custom card.
-The first release is available for manual installation.
+
+1. [Open Battery Stack Card in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin).
+   If asked, connect GitHub and select **Add** to add the repository.
+2. Select **Install**, confirm and reload your browser.
+3. Edit your dashboard, select **Add card** and search for **Battery Stack Card**.
+4. Check the pack count and select **Save**.
+   Use a wide section to see four packs side by side.
+
+You can also open **Settings → Marketplace → Add from link** and enter `mneveroff/battery-stack-card`.
+Choose **Dashboard** if Home Assistant asks for the type.
+Marketplace manages updates and registers the dashboard resource automatically unless you manage resources in YAML.
+
+<details>
+<summary>Manual installation without Marketplace</summary>
+
+Use one installation method to avoid loading the card twice.
 
 1. Download [battery-stack-card.js](https://github.com/mneveroff/battery-stack-card/releases/latest/download/battery-stack-card.js) and save it in the `www` folder next to `configuration.yaml`.
    If you just created the folder, restart Home Assistant once.
 2. Open **Settings → Dashboards → ⋮ → Resources → Add resource**.
-   Enter `/local/battery-stack-card.js?v=0.1.0` and select **JavaScript module**.
+   Enter `/local/battery-stack-card.js?v=0.1.1` and select **JavaScript module**.
 3. Reload your browser.
    Edit your dashboard, select **Add card**, search for **Battery Stack Card** and select it.
 4. Check the pack count and select **Save**.
@@ -24,6 +41,8 @@ The first release is available for manual installation.
 
 To update, replace the file, change the version in the resource URL and reload your browser.
 If you manage resources in YAML, follow [Home Assistant’s resource guide](https://contributors.home-assistant.io/frontend/custom-ui/resources/).
+
+</details>
 
 ## Configure sensors
 
