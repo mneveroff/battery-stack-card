@@ -124,6 +124,12 @@ test(
       }, states);
       const card = page.locator("battery-stack-card");
       assert.equal(await card.locator("article").count(), 4);
+      assert.equal(
+        await card
+          .locator(".grid")
+          .evaluate((e) => getComputedStyle(e).display),
+        "grid",
+      );
       if (process.env.SHOTS)
         await card.screenshot({ path: "docs/overview.png" });
       await card.getByText("Show cells").click();
@@ -141,6 +147,16 @@ test(
           ).setConfig((event as CustomEvent<{ config: Config }>).detail.config),
         ),
       );
+      const toggle = editor.getByRole("checkbox", {
+        name: "Show cells on open",
+      });
+      await card.getByText("Hide cells").click();
+      await toggle.check();
+      assert.equal(await card.locator(".cell").count(), 64);
+      await card.getByText("Hide cells").click();
+      assert.equal(await toggle.isChecked(), true);
+      await toggle.uncheck();
+      assert.equal(await card.locator(".cell").count(), 0);
       await editor.getByText("Edit detected packs").click();
       await editor.getByText("Remove pack", { exact: true }).first().click();
       assert.equal(await card.locator("article").count(), 3);

@@ -15,8 +15,6 @@ export type Pack = {
 export type Config = {
   type: string;
   title?: string;
-  layout?: "tiles" | "rows" | "compare";
-  preview?: boolean;
   packs?: Pack[];
   show_cells?: boolean;
 };
