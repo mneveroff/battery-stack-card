@@ -1,24 +1,32 @@
 # Battery Stack Card for Home Assistant
 
+[![Battery Stack Card release](https://img.shields.io/github/v/release/mneveroff/battery-stack-card?label=release)](https://github.com/mneveroff/battery-stack-card/releases)
+[![Card validation](https://img.shields.io/github/actions/workflow/status/mneveroff/battery-stack-card/validate.yml?branch=main&event=push&label=validation)](https://github.com/mneveroff/battery-stack-card/actions/workflows/validate.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-mneveroff-ea4aaa)](https://github.com/sponsors/mneveroff)
+
 Compare battery charge, power, temperature and cell spread side by side.
-Select **Show cells** to see which cells are highest, lowest or balancing.
+Select **Show cells** to see the highest and lowest voltages and which cells are balancing.
+You need existing battery sensors and an editable dashboard.
 
 [![Open Battery Stack Card in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin)
 
-[Installation](#installation) · [Configure sensors](#configure-sensors) · [Sponsor](https://github.com/sponsors/mneveroff)
+[Installation](#installation) · [Configure sensors](#configure-sensors) · [YAML examples](#yaml-examples) · [Report a problem](https://github.com/mneveroff/battery-stack-card/issues/new) · [Support](#support-my-work)
 
-![Four packs in Home Assistant with sample readings](docs/overview.png)
+[![Four packs in Home Assistant with sample readings](docs/overview.png)](#configure-sensors)
 
 ## Installation
 
-This is a dashboard card for existing Home Assistant sensors.
-It needs no other custom card.
+Use an existing dashboard or [create an empty one](https://my.home-assistant.io/redirect/lovelace_dashboards/).
+No other custom cards are required.
 
 1. [Open Battery Stack Card in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin).
    If asked, connect GitHub and select **Add** to add the repository.
 2. Select **Install**, confirm and reload your browser.
 3. Edit your dashboard, select **Add card** and search for **Battery Stack Card**.
-4. Check the pack count and select **Save**.
+4. Check the pack count.
+   If no packs appear, [select your sensors](#configure-sensors).
+   Select **Save**.
    Use a wide section to see four packs side by side.
 
 You can also open **Settings → Marketplace → Add from link** and enter `mneveroff/battery-stack-card`.
@@ -36,7 +44,9 @@ Use one installation method to avoid loading the card twice.
    Enter `/local/battery-stack-card.js?v=0.1.1` and select **JavaScript module**.
 3. Reload your browser.
    Edit your dashboard, select **Add card**, search for **Battery Stack Card** and select it.
-4. Check the pack count and select **Save**.
+4. Check the pack count.
+   If no packs appear, [select your sensors](#configure-sensors).
+   Select **Save**.
    For four packs side by side, give the card enough width in a wide section.
 
 To update, replace the file, change the version in the resource URL and reload your browser.
@@ -46,7 +56,9 @@ If you manage resources in YAML, follow [Home Assistant’s resource guide](http
 
 ## Configure sensors
 
-With the default [Seplos V3 USB](https://github.com/mneveroff/seplos-v3-rs485) or [Seplos V3 Bluetooth](https://github.com/mneveroff/seplos-v3-ble) primary MQTT entities, the card finds each numbered pair of `sensor.battery_pack1_soc` and `sensor.battery_pack1_cell_delta_mv` automatically.
+[Seplos USB](https://github.com/mneveroff/seplos-v3-rs485#installation) and [Seplos Bluetooth in primary mode](https://github.com/mneveroff/seplos-v3-ble#installation) supply the default sensors.
+The card looks for numbered pairs such as `sensor.battery_pack1_soc` and `sensor.battery_pack1_cell_delta_mv`.
+Bluetooth shadow mode skips discovery.
 A pack counts as reporting if its charge is between 0 and 100%.
 The card relies on Home Assistant for sensor availability.
 
@@ -62,6 +74,8 @@ The **Show cells** and **Hide cells** buttons only change the current view.
 ![Cell voltages with sample data and one balancing cell](docs/cells.png)
 
 ### YAML examples
+
+After installation, paste one example into **Add card → Manual** on an editable dashboard.
 
 To use discovery and start with cells visible, use this configuration.
 
@@ -100,7 +114,21 @@ Separate cell sensors use their own units.
 Set `unit` to `V` or `mV` to override them.
 The card hides the spread if a cell reading is missing from a configured list.
 
+## Help
+
+[Report a card problem](https://github.com/mneveroff/battery-stack-card/issues/new) with the card version, Home Assistant version and a short example using fictional entity IDs.
+For a new battery model, [report the reader and hardware](https://github.com/mneveroff/home-assistant-apps#hardware-compatibility).
+
 ## Development
 
 Use Node.js 24 and run `npm ci`.
 Run `CHROMIUM=/path/to/chromium npm test` to build the card and run the unit and browser tests.
+
+
+## Support my work
+
+If you found this useful, you can [sponsor me](https://github.com/sponsors/mneveroff), [buy me a pint](https://donate.stripe.com/dR6fZJ5Tu4yA2pq145) or [see other ways to help](https://github.com/mneveroff/home-assistant-apps/blob/main/SUPPORT.md).
+
+## Licence
+
+[MIT](LICENSE)
