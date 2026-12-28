@@ -17,21 +17,19 @@ You need existing battery sensors and an editable dashboard.
 
 ## Installation
 
-Use an existing dashboard or [create an empty one](https://my.home-assistant.io/redirect/lovelace_dashboards/).
-No other custom cards are required.
-
-1. [Open Battery Stack Card in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin).
-   If asked, connect GitHub and select **Add** to add the repository.
-2. Select **Install**, confirm and reload your browser.
-3. Edit your dashboard, select **Add card** and search for **Battery Stack Card**.
+1. Open **Settings → Marketplace** as an administrator and search for **Battery Stack Card**.
+2. Open the card, select **Install**, check the version and confirm.
+   Reload your browser.
+3. Edit an existing dashboard or [create a new one](https://my.home-assistant.io/redirect/lovelace_dashboards/).
+   Select **Add card** and search for **Battery Stack Card**.
 4. Check the pack count.
-   If no packs appear, [select your sensors](#configure-sensors).
+   If a pack is missing, [choose its sensors](#configure-sensors).
    Select **Save**.
-   Use a wide section to see four packs side by side.
+   A wide section fits four packs side by side.
 
-You can also open **Settings → Marketplace → Add from link** and enter `mneveroff/battery-stack-card`.
-Choose **Dashboard** if Home Assistant asks for the type.
-Marketplace manages updates and registers the dashboard resource automatically unless you manage resources in YAML.
+If the card is missing from search, [open it directly in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin).
+If prompted, connect GitHub and select **Add**.
+Marketplace handles updates and registers the card automatically unless you manage [dashboard resources in YAML](https://contributors.home-assistant.io/frontend/custom-ui/resources/).
 
 <details>
 <summary>Manual installation without Marketplace</summary>
