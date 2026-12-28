@@ -399,6 +399,7 @@ const w = window as Window & {
     name: string;
     description: string;
     preview: boolean;
+    documentationURL: string;
   }>;
 };
 (w.customCards ??= []).push({
@@ -406,4 +407,6 @@ const w = window as Window & {
   name: "Battery Stack Card",
   description: "Compare battery packs and individual cells.",
   preview: true,
+  documentationURL:
+    "https://github.com/mneveroff/battery-stack-card#configure-sensors",
 });

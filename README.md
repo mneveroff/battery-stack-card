@@ -17,57 +17,56 @@ You need existing battery sensors and an editable dashboard.
 
 ## Installation
 
-1. Open **Settings → Marketplace** as an administrator and search for **Battery Stack Card**.
-2. Open the card, select **Install**, check the version and confirm.
-   Reload your browser.
-3. Edit an existing dashboard or [create a new one](https://my.home-assistant.io/redirect/lovelace_dashboards/).
-   Select **Add card** and search for **Battery Stack Card**.
-4. Check the pack count.
-   If a pack is missing, [choose its sensors](#configure-sensors).
-   Select **Save**.
-   A wide section fits four packs side by side.
+1. As an administrator, open **Settings → Marketplace** and search for **Battery Stack Card**.
+2. Select **Install** and confirm.
+   Restart Home Assistant if prompted.
 
-If the card is missing from search, [open it directly in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin).
-If prompted, connect GitHub and select **Add**.
 Marketplace handles updates and registers the card automatically unless you manage [dashboard resources in YAML](https://contributors.home-assistant.io/frontend/custom-ui/resources/).
 
 <details>
 <summary>Manual installation without Marketplace</summary>
 
-Use one installation method to avoid loading the card twice.
-
-1. Download [battery-stack-card.js](https://github.com/mneveroff/battery-stack-card/releases/latest/download/battery-stack-card.js) and save it in the `www` folder next to `configuration.yaml`.
-   If you just created the folder, restart Home Assistant once.
+1. Save [battery-stack-card.js](https://github.com/mneveroff/battery-stack-card/releases/latest/download/battery-stack-card.js) in the `www` folder next to `configuration.yaml`.
+   If you created the folder, restart Home Assistant.
 2. Open **Settings → Dashboards → ⋮ → Resources → Add resource**.
-   Enter `/local/battery-stack-card.js?v=0.1.1` and select **JavaScript module**.
-3. Reload your browser.
-   Edit your dashboard, select **Add card**, search for **Battery Stack Card** and select it.
-4. Check the pack count.
-   If no packs appear, [select your sensors](#configure-sensors).
-   Select **Save**.
-   For four packs side by side, give the card enough width in a wide section.
+   Enter `/local/battery-stack-card.js?v=0.1.2` and select **JavaScript module**.
 
-To update, replace the file, change the version in the resource URL and reload your browser.
-If you manage resources in YAML, follow [Home Assistant’s resource guide](https://contributors.home-assistant.io/frontend/custom-ui/resources/).
+To update, replace the file and change the version in the resource URL.
+If you switch to Marketplace, remove the manual resource first to avoid loading the card twice.
 
 </details>
 
+### Add the card to a dashboard
+
+1. Reload your browser and edit a dashboard or [create one](https://my.home-assistant.io/redirect/lovelace_dashboards/).
+2. Select **Add card** and search for **Battery Stack Card**.
+3. Check the pack count.
+   If a pack is missing, [choose its sensors](#configure-sensors).
+   Select **Save**.
+
+A wide section fits four packs side by side.
+
 ## Configure sensors
 
-[Seplos USB](https://github.com/mneveroff/seplos-v3-rs485#installation) and [Seplos Bluetooth in primary mode](https://github.com/mneveroff/seplos-v3-ble#installation) supply the default sensors.
-The card looks for numbered pairs such as `sensor.battery_pack1_soc` and `sensor.battery_pack1_cell_delta_mv`.
+The card finds packs from [Seplos USB](https://github.com/mneveroff/seplos-v3-rs485#installation) or [Seplos Bluetooth in primary mode](https://github.com/mneveroff/seplos-v3-ble#installation).
+It looks for numbered pairs such as `sensor.battery_pack1_soc` and `sensor.battery_pack1_cell_delta_mv`.
 Bluetooth shadow mode skips discovery.
-A pack counts as reporting if its charge is between 0 and 100%.
-The card relies on Home Assistant for sensor availability.
 
-For other batteries or renamed entities, enter the first charge sensor in the visual editor.
-Add the other sensors you have, then add each remaining pack by charge sensor.
-Use **Edit detected packs** to customise the discovered list.
-Manual selections replace discovery until you switch back.
+Select **Show cells on open** to start with the cell voltages visible.
+On the dashboard, **Show cells** and **Hide cells** only change the current view.
 
-**Show cells on open** starts off.
-Turn it on in the editor to save an expanded view.
-The **Show cells** and **Hide cells** buttons only change the current view.
+![Battery Stack Card editor with four detected packs and Show cells on open selected](docs/editor.png)
+
+### Choose sensors manually
+
+- To keep the packs the card found and change individual sensors, select **Edit detected packs**.
+- To start from scratch, enter a charge sensor under **Start manual setup with a charge sensor**.
+- Use **Add pack by charge sensor** for each remaining pack.
+  Power, temperature and cell readings are optional.
+
+Manual selections replace automatic discovery.
+Select **Remove manual packs and use discovery** to switch back.
+A pack counts as reporting when its charge sensor reads between 0% and 100%.
 
 ![Cell voltages with sample data and one balancing cell](docs/cells.png)
 
@@ -121,7 +120,6 @@ For a new battery model, [report the reader and hardware](https://github.com/mne
 
 Use Node.js 24 and run `npm ci`.
 Run `CHROMIUM=/path/to/chromium npm test` to build the card and run the unit and browser tests.
-
 
 ## Support my work
 

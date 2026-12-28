@@ -122,6 +122,17 @@ test(
           document.body.append(e);
         }
       }, states);
+      const guide = await page.evaluate(() => {
+        const { customCards } = window as Window & {
+          customCards?: { type: string; documentationURL?: string }[];
+        };
+        return customCards?.find((c) => c.type === "battery-stack-card")
+          ?.documentationURL;
+      });
+      assert.equal(
+        guide,
+        "https://github.com/mneveroff/battery-stack-card#configure-sensors",
+      );
       const card = page.locator("battery-stack-card");
       assert.equal(await card.locator("article").count(), 4);
       assert.equal(
@@ -130,8 +141,23 @@ test(
           .evaluate((e) => getComputedStyle(e).display),
         "grid",
       );
-      if (process.env.SHOTS)
+      const editor = page.locator("battery-stack-card-editor");
+      await editor.getByText("Automatic discovery found 4 packs.").waitFor();
+      if (process.env.SHOTS) {
         await card.screenshot({ path: "docs/overview.png" });
+        await page.addStyleTag({
+          content: `battery-stack-card-editor {
+            display: block; max-width: 440px; padding: 16px 24px;
+            background: white; --card-background-color: white;
+            --primary-text-color: #212121; --divider-color: #adb5bd;
+            line-height: 1.5; accent-color: #0078a5;
+          }`,
+        });
+        await editor.getByLabel("Title").fill("Garage batteries");
+        await editor.getByLabel("Show cells on open").check();
+        await editor.screenshot({ path: "docs/editor.png" });
+        await editor.getByLabel("Show cells on open").uncheck();
+      }
       await card.getByText("Show cells").click();
       assert.equal(await card.locator(".cell").count(), 64);
       assert.equal(await card.locator(".active").count(), 1);
@@ -139,7 +165,6 @@ test(
       if (process.env.SHOTS) await card.screenshot({ path: "docs/cells.png" });
       await page.setViewportSize({ width: 320, height: 700 });
       assert.ok(await card.evaluate((e) => e.scrollWidth <= e.clientWidth));
-      const editor = page.locator("battery-stack-card-editor");
       await editor.evaluate((e) =>
         e.addEventListener("config-changed", (event) =>
           (
