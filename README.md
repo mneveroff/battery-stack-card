@@ -6,7 +6,8 @@
 [![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-mneveroff-ea4aaa)](https://github.com/sponsors/mneveroff)
 
 Compare battery charge, power, temperature and cell spread side by side.
-Select **Show cells** to see the highest and lowest voltages and which cells are balancing.
+Select **Show cells** to see the highest and lowest voltages.
+The card highlights balancing cells when the BMS reports them.
 You need existing battery sensors and an editable dashboard.
 
 [![Open Battery Stack Card in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mneveroff&repository=battery-stack-card&category=plugin)
